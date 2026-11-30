@@ -109,10 +109,6 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: e7ea292f-3ed5-4f67-81a7-c780c2d228dc
 
-	measure 'Average Listing' = CALCULATE( AVERAGE( dim_listing[review_scores_rating]), dim_listing[is_long_min_stay] = FALSE())
-		formatString: 0.00
-		lineageTag: 2ce860ef-d78c-4c91-b69e-248bdf3c3ee4
-
 	measure 'Reviews per Listing' = CALCULATE(AVERAGE(dim_listing[number_of_reviews_ltm]),dim_listing[is_long_min_stay]=FALSE())
 		formatString: 0.0
 		lineageTag: 31d9b127-e2c3-4e10-81ae-6e1ed06c9cfc
