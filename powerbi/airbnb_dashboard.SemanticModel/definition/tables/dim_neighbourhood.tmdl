@@ -19,6 +19,35 @@ table dim_neighbourhood
 
 		annotation SummarizationSetBy = Automatic
 
+	column neighbourhood_rank = RANKX ( ALL ( dim_neighbourhood ), [Priced Short-Term Listings], , DESC, DENSE )
+		isHidden
+		formatString: 0
+		lineageTag: 37a2c530-6172-47c6-a615-525c58ffd02c
+		summarizeBy: none
+
+	column neighbourhood_group_order = IF ( dim_neighbourhood[neighbourhood_rank] <= 5, dim_neighbourhood[neighbourhood_rank], 6 )
+		isHidden
+		formatString: 0
+		lineageTag: 4560642a-4199-4057-bed2-fcbd85ec30a4
+		summarizeBy: none
+
+	column neighbourhood_group = IF ( dim_neighbourhood[neighbourhood_rank] <= 5, dim_neighbourhood[neighbourhood], "Other" )
+		lineageTag: cd3c12d4-bd48-4ec6-a8ae-c20adf65b118
+		summarizeBy: none
+		sortByColumn: neighbourhood_group_order
+
+	column neighbourhood_lat = VAR k = dim_neighbourhood[neighbourhood_key] RETURN AVERAGEX ( FILTER ( ALL ( dim_listing ), dim_listing[neighbourhood_key] = k ), dim_listing[latitude] )
+		formatString: 0.0000
+		lineageTag: c651195c-72de-4eec-85cf-530ba9df3cdb
+		dataCategory: Latitude
+		summarizeBy: none
+
+	column neighbourhood_long = VAR k = dim_neighbourhood[neighbourhood_key] RETURN AVERAGEX ( FILTER ( ALL ( dim_listing ), dim_listing[neighbourhood_key] = k ), dim_listing[longitude] )
+		formatString: 0.0000
+		lineageTag: 21388da0-8a43-4c9a-b146-7863b5ccbdc8
+		dataCategory: Longitude
+		summarizeBy: none
+
 	partition dim_neighbourhood = m
 		mode: import
 		source =

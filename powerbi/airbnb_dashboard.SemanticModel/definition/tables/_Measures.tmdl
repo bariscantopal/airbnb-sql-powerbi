@@ -342,6 +342,15 @@ table _Measures
 		formatString: #,0
 		lineageTag: f4ba747a-234e-449d-9705-c2594fcd9092
 
+	measure 'Short-term Listing Share' =
+			
+			DIVIDE (
+			    [Priced Short-Term Listings],
+			    CALCULATE ( [Priced Short-Term Listings], REMOVEFILTERS ( dim_neighbourhood ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 980c4b89-e25b-4321-93c8-a71cb3ab3fe5
+
 	partition _Measures = m
 		mode: import
 		source =

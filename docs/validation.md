@@ -25,6 +25,7 @@ Every number on the dashboard was checked against the SQL analysis queries in `s
 | Listing Share (room type) | 67.4 / 31.0 / 1.0 / 0.6% | 67.4 / 31.0 / 1.0 / 0.6% | q01 Q1a | ✓ |
 | Listing Share (minimum-stay band) | 58.4 / 4.4 / 0.8 / 36.4% | 15,906 / 1,208 / 211 / 9,907 of 27,232 | q05 Q5b | ✓ |
 | Priced Short-Term Listings | 16,570 | 16,570 | q10 Q10a | ✓ |
+| Short-term Listing Share (top 5 + Other) | Beyoglu 34.7%, Fatih 18.5%, Sisli 12.8%, Kadikoy 6.4%, Besiktas 5.0%, Other 22.5% | 34.73, 18.50, 12.81, 6.40, 5.03; rest 22.53 | q10 Q10b | ✓ |
 
 ### Prices
 
@@ -126,4 +127,4 @@ Tested in a neighbourhood table: the Istanbul value must be the same in every ro
 
 ## Summary
 
-**44 of 44 numeric measures match SQL** at dashboard precision (one rounding note), plus 3 functional checks passed.
+**45 of 45 numeric measures match SQL** at dashboard precision (one rounding note), plus 3 functional checks passed.

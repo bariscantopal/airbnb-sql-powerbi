@@ -262,6 +262,17 @@ table dim_listing
 
 		annotation SummarizationSetBy = User
 
+	column room_type_group = IF ( dim_listing[room_type] IN { "Hotel room", "Shared room" }, "Other", dim_listing[room_type] )
+		lineageTag: 0e2f992c-fcc8-424a-a194-dd33b8ce7792
+		summarizeBy: none
+		sortByColumn: room_type_group_order
+
+	column room_type_group_order = SWITCH ( dim_listing[room_type], "Entire home/apt", 1, "Private room", 2, 3 )
+		isHidden
+		formatString: 0
+		lineageTag: ad852406-a52a-40de-8342-dfe04d3cfc78
+		summarizeBy: none
+
 	partition dim_listing = m
 		mode: import
 		source =

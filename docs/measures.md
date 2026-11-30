@@ -13,7 +13,7 @@ DAX measures and calculated columns of the Power BI model `powerbi/airbnb_dashbo
 
 ## Contents
 
-- [Listings and market size](#listings-and-market-size) (5)
+- [Listings and market size](#listings-and-market-size) (6)
 - [Prices](#prices) (9)
 - [Availability (forward calendar, 2026-09-28 to 2027-09-28)](#availability-forward-calendar-2026-09-28-to-2027-09-28) (3)
 - [Reviews and seasonality](#reviews-and-seasonality) (8)
@@ -68,11 +68,25 @@ Share of the selected group (room type, minimum-stay band) in the listings shown
 DIVIDE([Total Listings],CALCULATE([Total Listings],ALLSELECTED(dim_listing)))
 ```
 
+### Short-term Listing Share
+
+Share of the neighbourhood (or neighbourhood group) in Istanbul's priced short-term listings; REMOVEFILTERS(dim_neighbourhood) in the denominator. Used on the Overview top-5 chart (Beyoglu 34.7%).
+
+- Scope: Short-term, with a price, price outliers (above p99) excluded.
+- Format: `0.0%;-0.0%;0.0%`
+
+```dax
+DIVIDE (
+    [Priced Short-Term Listings],
+    CALCULATE ( [Priced Short-Term Listings], REMOVEFILTERS ( dim_neighbourhood ) )
+)
+```
+
 ### Priced Short-Term Listings
 
 Number of listings in the price scope; used as the 50+ listings threshold for neighbourhood charts and as the histogram count.
 
-- Scope: Price scope: short-term, with a price, price outliers (above p99) excluded.
+- Scope: Short-term, with a price, price outliers (above p99) excluded.
 - Format: `#,0`
 
 ```dax
@@ -88,7 +102,7 @@ CALCULATE([Total Listings],
 
 Median nightly price.
 
-- Scope: Price scope: short-term, with a price, price outliers (above p99) excluded.
+- Scope: Short-term, with a price, price outliers (above p99) excluded.
 - Format: `#,0`
 
 ```dax
@@ -99,7 +113,7 @@ CALCULATE(MEDIAN(dim_listing[price]), dim_listing[is_price_outlier] = FALSE (), 
 
 Median Price for entire homes only.
 
-- Scope: Price scope: short-term, with a price, price outliers (above p99) excluded.
+- Scope: Short-term, with a price, price outliers (above p99) excluded.
 - Format: `#,0`
 
 ```dax
@@ -110,7 +124,7 @@ CALCULATE([Median Price],dim_listing[room_type] = "Entire home/apt" )
 
 (superhost median - other median) / other median, entire homes.
 
-- Scope: Price scope: short-term, with a price, price outliers (above p99) excluded.
+- Scope: Short-term, with a price, price outliers (above p99) excluded.
 - Format: `0.0%;-0.0%;0.0%`
 
 ```dax
@@ -463,8 +477,8 @@ RETURN DIVIDE ( longStayMissing, longStayListings)
 
 Average overall rating (listings without reviews have no rating and are ignored).
 
-- Scope: Short-term scope: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
-- Format: general
+- Scope: Short-term: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
+- Format: `0.00`
 
 ```dax
 CALCULATE ( AVERAGE ( dim_listing[review_scores_rating] ), dim_listing[is_long_min_stay] = FALSE () )
@@ -474,7 +488,7 @@ CALCULATE ( AVERAGE ( dim_listing[review_scores_rating] ), dim_listing[is_long_m
 
 Average number of reviews in the last 12 months per listing.
 
-- Scope: Short-term scope: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
+- Scope: Short-term: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
 - Format: `0.0`
 
 ```dax
@@ -485,7 +499,7 @@ CALCULATE(AVERAGE(dim_listing[number_of_reviews_ltm]),dim_listing[is_long_min_st
 
 Reviews per Listing of superhosts / other hosts.
 
-- Scope: Short-term scope: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
+- Scope: Short-term: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
 - Format: `0.0"x"`
 
 ```dax
@@ -498,7 +512,7 @@ DIVIDE(
 
 Average Rating of hosts in the first tenure band (0-21 months).
 
-- Scope: Short-term scope: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
+- Scope: Short-term: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
 - Format: `0.00`
 
 ```dax
@@ -509,7 +523,7 @@ CALCULATE( [Average Rating], dim_host[tenure_band_order]=1)
 
 Average of the sub-score selected from the SubScores table (SELECTEDVALUE + SWITCH), so one measure serves all six sub-scores in one chart.
 
-- Scope: Short-term scope: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
+- Scope: Short-term: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
 - Format: `0.00`
 
 ```dax
@@ -533,7 +547,7 @@ RETURN
 
 Sub-score Average of listings rated 4.80+ minus listings rated below 4.50.
 
-- Scope: Short-term scope: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
+- Scope: Short-term: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
 - Format: `0.00`
 
 ```dax
@@ -583,7 +597,7 @@ CALCULATE([Total Listings],REMOVEFILTERS(dim_neighbourhood))
 
 Median Price with the neighbourhood filter removed.
 
-- Scope: Price scope: short-term, with a price, price outliers (above p99) excluded.
+- Scope: Short-term, with a price, price outliers (above p99) excluded.
 - Format: `#,0`
 
 ```dax
@@ -605,7 +619,7 @@ CALCULATE([Unavailable-day Rate], REMOVEFILTERS(dim_neighbourhood))
 
 Average Rating with the neighbourhood filter removed.
 
-- Scope: Short-term scope: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
+- Scope: Short-term: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
 - Format: `0.00`
 
 ```dax
@@ -616,7 +630,7 @@ CALCULATE([Average Rating], REMOVEFILTERS(dim_neighbourhood))
 
 Reviews per Listing with the neighbourhood filter removed.
 
-- Scope: Short-term scope: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
+- Scope: Short-term: minimum stay under 100 nights (`is_long_min_stay = FALSE`).
 - Format: `0.0`
 
 ```dax
@@ -730,4 +744,47 @@ DATATABLE (
         { "Communication", 6 }
     }
 )
+```
+
+### dim_neighbourhood[neighbourhood_rank] (hidden), [neighbourhood_group_order] (hidden) and [neighbourhood_group]
+
+Neighbourhoods ranked by Priced Short-Term Listings; the top 5 keep their name, the rest become "Other" (Overview chart: top 5 + rest). `neighbourhood_group` is sorted by `neighbourhood_group_order`, so the bars follow the rank and "Other" comes last.
+
+```dax
+neighbourhood_rank =
+RANKX ( ALL ( dim_neighbourhood ), [Priced Short-Term Listings], , DESC, DENSE )
+
+neighbourhood_group_order =
+IF ( dim_neighbourhood[neighbourhood_rank] <= 5, dim_neighbourhood[neighbourhood_rank], 6 )
+
+neighbourhood_group =
+IF ( dim_neighbourhood[neighbourhood_rank] <= 5, dim_neighbourhood[neighbourhood], "Other" )
+```
+
+### dim_neighbourhood[neighbourhood_lat] and [neighbourhood_long]
+
+Centre of each neighbourhood: the average latitude and longitude of its listings. The Overview map uses these coordinates instead of geocoding the name (geocoding placed "Fatih" on a village of the same name outside the city). FILTER over ALL(dim_listing) avoids context transition, so there is no circular dependency with `neighbourhood_rank`.
+
+```dax
+neighbourhood_lat =
+VAR k = dim_neighbourhood[neighbourhood_key]
+RETURN
+    AVERAGEX ( FILTER ( ALL ( dim_listing ), dim_listing[neighbourhood_key] = k ), dim_listing[latitude] )
+
+neighbourhood_long =
+VAR k = dim_neighbourhood[neighbourhood_key]
+RETURN
+    AVERAGEX ( FILTER ( ALL ( dim_listing ), dim_listing[neighbourhood_key] = k ), dim_listing[longitude] )
+```
+
+### dim_listing[room_type_group] and [room_type_group_order] (hidden)
+
+Hotel rooms and shared rooms (1.6% of listings together) are grouped as "Other" for the Overview room type bar.
+
+```dax
+room_type_group =
+IF ( dim_listing[room_type] IN { "Hotel room", "Shared room" }, "Other", dim_listing[room_type] )
+
+room_type_group_order =
+SWITCH ( dim_listing[room_type], "Entire home/apt", 1, "Private room", 2, 3 )
 ```

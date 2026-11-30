@@ -33,6 +33,19 @@
           }
         }
       }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "resourcePackages": [
@@ -55,6 +68,11 @@
           "name": "AirbnbIstanbul.json",
           "path": "AirbnbIstanbul.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "background8397303654423701.png",
+          "path": "background8397303654423701.png",
+          "type": "Image"
         }
       ]
     }
