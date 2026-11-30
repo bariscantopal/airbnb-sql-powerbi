@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e6d2127b8beaae581b38",
+  "displayName": "Neighbourhood tooltip",
+  "displayOption": "ActualSize",
+  "height": 240,
+  "width": 320,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "f42b4e45f020248466f0",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

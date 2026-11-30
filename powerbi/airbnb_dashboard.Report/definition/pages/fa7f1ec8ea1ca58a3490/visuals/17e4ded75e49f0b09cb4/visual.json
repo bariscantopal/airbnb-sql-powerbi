@@ -32,30 +32,6 @@
             }
           ]
         },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "dim_neighbourhood"
-                        }
-                      },
-                      "Property": "neighbourhood"
-                    }
-                  },
-                  "Function": 3
-                }
-              },
-              "queryRef": "Min(dim_neighbourhood.neighbourhood)",
-              "nativeQueryRef": "Neighbourhood",
-              "displayName": "Neighbourhood"
-            }
-          ]
-        },
         "X": {
           "projections": [
             {
@@ -298,6 +274,33 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'e6d2127b8beaae581b38'"
                 }
               }
             }

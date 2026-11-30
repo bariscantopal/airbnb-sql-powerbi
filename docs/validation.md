@@ -50,6 +50,7 @@ Every number on the dashboard was checked against the SQL analysis queries in `s
 | Unavailable-day Rate (Beyoglu) | 19.0% | 19.0% | q02 Q2b | ✓ |
 | Available-day Rate | 82.5% | 82.5% (100 - 17.5; Q12a pooled) | q02, q12 Q12a | ✓ |
 | Available Days Next Month (October 2026) | 75.25% | 75.25% | q12 Q12a | ✓ |
+| Unavailable-day Rate 50+ Listings (top 10 chart) | Kadikoy 25.2, Sile 24.4, Adalar 21.6, Umraniye 20.1, Beyoglu 19.0, Besiktas 18.6, Maltepe 18.5, Uskudar 17.8, Sisli 17.2, Beykoz 16.6% | same (Gungoren, 44 listings, left out) | q02 Q2b | ✓ |
 
 ### Reviews and seasonality
 
@@ -59,6 +60,7 @@ Every number on the dashboard was checked against the SQL analysis queries in `s
 | Reviews 2025 | 152,983 | 152,983 | q03 Q3a | ✓ |
 | Reviews Same Period 2025 | 107,613 | 107,613 | q03 Q3b | ✓ |
 | Reviews Same Period 2026 | 145,134 | 145,134 | q03 Q3b | ✓ |
+| Reviews Same Period (by year, chart) | 2025: 107,613; 2026: 145,134 | 107,613; 145,134 | q03 Q3b | ✓ |
 | Review Growth Same Period | 34.9% | 34.87% | q03 Q3b | ✓ |
 | Review Share by Month (12 months) | Jan 6.5% ... Feb 5.7% ... Oct 10.4% | 6.52 ... 5.68 ... 10.36 | q12 Q12c | ✓ |
 | Busiest Month | October | October | q12 Q12c | ✓ |
@@ -74,6 +76,7 @@ Every number on the dashboard was checked against the SQL analysis queries in `s
 | Largest Host Listings | 347 | 347 | q04 Q4a | ✓ |
 | TOP 10% Hosts Share | 49.0% | 49.03% | q04 Q4b | ✓ |
 | Missing License Share 100+ Nights | 95.2% | 95.24% | q05 Q5b | ✓ |
+| Licence Info Share Under 100 Nights | 99.5% | 99.46% | q05 Q5c | ✓ |
 
 ### Quality and demand
 
@@ -109,6 +112,11 @@ Tested in a neighbourhood table: the Istanbul value must be the same in every ro
 | Selected Neighbourhood Title | One neighbourhood selected: "Selected neighbourhood: Fatih". None or several: "All neighbourhoods" | ✓ |
 | Neighbourhood chart filter (50+ listings) | Visual filter on Priced Short-Term Listings >= 50 leaves 27 neighbourhoods; Adalar highest (6,688) | ✓ |
 | `price_bin` column | 1,000 TRY bins; Fatih: the median (3,602) falls in the 3,000 bin; total 16,570 | ✓ |
+| Cumulative Listing Share | Line on the Competition and regulation page crosses the 49% line (TOP 10% Hosts Share) at 10% of hosts | ✓ |
+| Listings and Share | Drill-through to Kadikoy: "1,948 (7.2%)" (1,948 / 27,232 = 7.15%, q02 Q2b) | ✓ |
+| Selected Neighbourhood | Tooltip page title: neighbourhood name; "Istanbul" when none is selected | ✓ |
+| Drill-through filter | Right-click Kadikoy on the Demand and price page -> Neighbourhood detail: median 3,796 (q10 Q10a), unavailable 25.2%, rating 4.61, 20.8 reviews per listing (q10 Q10e-2: 20.76) | ✓ |
+| `superhost_label` column | Hosts page chart: entire homes 5,761 vs 4,383, private rooms 3,088 vs 3,177 (q06 Q6d, Q6e) | ✓ |
 
 ## Notes
 
@@ -127,4 +135,4 @@ Tested in a neighbourhood table: the Istanbul value must be the same in every ro
 
 ## Summary
 
-**45 of 45 numeric measures match SQL** at dashboard precision (one rounding note), plus 3 functional checks passed.
+**48 of 48 numeric measures match SQL** at dashboard precision (one rounding note), plus 8 functional checks passed.

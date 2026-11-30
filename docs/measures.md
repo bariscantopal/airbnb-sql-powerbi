@@ -15,11 +15,11 @@ DAX measures and calculated columns of the Power BI model `powerbi/airbnb_dashbo
 
 - [Listings and market size](#listings-and-market-size) (6)
 - [Prices](#prices) (9)
-- [Availability (forward calendar, 2026-09-28 to 2027-09-28)](#availability-forward-calendar-2026-09-28-to-2027-09-28) (3)
-- [Reviews and seasonality](#reviews-and-seasonality) (8)
-- [Hosts and regulation](#hosts-and-regulation) (6)
+- [Availability (forward calendar, 2026-09-28 to 2027-09-28)](#availability-forward-calendar-2026-09-28-to-2027-09-28) (4)
+- [Reviews and seasonality](#reviews-and-seasonality) (9)
+- [Hosts and regulation](#hosts-and-regulation) (8)
 - [Quality and demand](#quality-and-demand) (6)
-- [Neighbourhood page (drill-through)](#neighbourhood-page-drill-through) (8)
+- [Neighbourhood page (drill-through)](#neighbourhood-page-drill-through) (10)
 - [Calculated columns and tables](#calculated-columns-and-tables)
 
 ## Listings and market size
@@ -114,7 +114,7 @@ CALCULATE(MEDIAN(dim_listing[price]), dim_listing[is_price_outlier] = FALSE (), 
 Median Price for entire homes only.
 
 - Scope: Short-term, with a price, price outliers (above p99) excluded.
-- Format: `#,0`
+- Format: `#,0" TRY"` (the KPI card shows 5,000 TRY)
 
 ```dax
 CALCULATE([Median Price],dim_listing[room_type] = "Entire home/apt" )
@@ -245,6 +245,17 @@ VAR days =
 RETURN DIVIDE (unavailable,days)
 ```
 
+### Unavailable-day Rate 50+ Listings
+
+Unavailable-day Rate, blank for neighbourhoods with fewer than 50 listings. The Top 10 filter of the neighbourhood chart (Demand and price page) ranks by this measure, so small neighbourhoods cannot enter the list.
+
+- Scope: Calendar days of listings with a price; neighbourhoods with 50+ listings (all listings).
+- Format: `0.0%;-0.0%;0.0%`
+
+```dax
+IF ( [Total Listings] >= 50, [Unavailable-day Rate] )
+```
+
 ### Available-day Rate
 
 Available calendar days / all calendar days; same filters as Unavailable-day Rate, so the two add up to 100%.
@@ -290,7 +301,7 @@ CALCULATE (
 Number of reviews.
 
 - Scope: All reviews (624,804).
-- Format: `0`
+- Format: `#,0`
 
 ```dax
 COUNTROWS( fact_reviews )
@@ -301,7 +312,7 @@ COUNTROWS( fact_reviews )
 Reviews in calendar year 2025.
 
 - Scope: Reviews in 2025.
-- Format: `0`
+- Format: `#,0`
 
 ```dax
 CALCULATE([Reviews], dim_date[year_num] = 2025)
@@ -327,6 +338,19 @@ Reviews from 1 January to 28 September 2026 (the snapshot date).
 
 ```dax
 CALCULATE( [Reviews], DATESBETWEEN(dim_date[full_date],DATE (2026,1,1), DATE(2026,9,28)))
+```
+
+### Reviews Same Period
+
+Reviews from 1 January to 28 September of the year on the chart axis (Demand and price page: 2025 vs 2026 bars).
+
+- Scope: Reviews; needs one year in the filter context (`dim_date[year_num]`).
+- Format: `#,0`
+
+```dax
+VAR y = SELECTEDVALUE ( dim_date[year_num] )
+RETURN
+    CALCULATE ( [Reviews], DATESBETWEEN ( dim_date[full_date], DATE ( y, 1, 1 ), DATE ( y, 9, 28 ) ) )
 ```
 
 ### Review Growth Same Period
@@ -471,6 +495,36 @@ VAR longStayListings =
 RETURN DIVIDE ( longStayMissing, longStayListings)
 ```
 
+### Licence Info Share Under 100 Nights
+
+Share of short-term listings that show licence information (status is not Missing: Has number, Non-real estate or Exempt).
+
+- Scope: Listings with a minimum stay under 100 nights (17,325).
+- Format: `0.0%;-0.0%;0.0%`
+
+```dax
+VAR shortTerm = CALCULATE ( [Total Listings], dim_listing[is_long_min_stay] = FALSE () )
+VAR withInfo =
+    CALCULATE (
+        [Total Listings],
+        dim_listing[is_long_min_stay] = FALSE (),
+        dim_listing[license_status] <> "Missing"
+    )
+RETURN
+    DIVIDE ( withInfo, shortTerm )
+```
+
+### Cumulative Listing Share
+
+Cumulative share of listings at a host's rank (line chart on the Competition and regulation page, x axis = `dim_host[host_rank_pct]`).
+
+- Scope: All hosts.
+- Format: `0.0%;-0.0%;0.0%`
+
+```dax
+MAX ( dim_host[cumulative_listing_share] )
+```
+
 ## Quality and demand
 
 ### Average Rating
@@ -569,6 +623,28 @@ Dynamic page title. Shows the neighbourhood name when exactly one is selected; o
 ```dax
 "Selected neighbourhood: "
     & SELECTEDVALUE ( dim_neighbourhood[neighbourhood], "All neighbourhoods" )
+```
+
+### Selected Neighbourhood
+
+Neighbourhood name for the tooltip page; "Istanbul" when no single neighbourhood is in context.
+
+- Scope: Neighbourhood filter.
+- Format: general
+
+```dax
+SELECTEDVALUE ( dim_neighbourhood[neighbourhood], "Istanbul" )
+```
+
+### Listings and Share
+
+Text for the Listings KPI card on the drill-through page, e.g. "1,948 (7.2%)".
+
+- Scope: All listings.
+- Format: text
+
+```dax
+FORMAT ( [Total Listings], "#,0" ) & " (" & FORMAT ( [Neighbourhood Listing Share], "0.0%" ) & ")"
 ```
 
 ### Neighbourhood Listing Share
@@ -787,4 +863,13 @@ IF ( dim_listing[room_type] IN { "Hotel room", "Shared room" }, "Other", dim_lis
 
 room_type_group_order =
 SWITCH ( dim_listing[room_type], "Entire home/apt", 1, "Private room", 2, 3 )
+```
+
+### dim_listing[superhost_label]
+
+"Superhost" or "Other host", used as the legend of the superhost price chart (Hosts page) instead of TRUE/FALSE.
+
+```dax
+superhost_label =
+IF ( dim_listing[is_superhost], "Superhost", "Other host" )
 ```

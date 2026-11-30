@@ -34,11 +34,11 @@ table _Measures
 		lineageTag: 4e7806bd-b345-4863-a68c-7f18ab01c3a7
 
 	measure Reviews = COUNTROWS( fact_reviews )
-		formatString: 0
+		formatString: #,0
 		lineageTag: d83bf988-e0f5-40c8-8f0a-4c8268946e3a
 
 	measure 'Reviews 2025' = CALCULATE([Reviews], dim_date[year_num] = 2025)
-		formatString: 0
+		formatString: #,0
 		lineageTag: c20f06b8-73fe-42e5-9046-259071fdf0fe
 
 	measure 'Reviews Same Period 2025' = CALCULATE( [Reviews], DATESBETWEEN(dim_date[full_date],DATE (2025,1,1), DATE(2025,9,28)))
@@ -54,7 +54,7 @@ table _Measures
 		lineageTag: 968d3d54-e38e-49ab-8794-083ab6de9b6b
 
 	measure 'Median Price Entire Home' = CALCULATE([Median Price],dim_listing[room_type] = "Entire home/apt" )
-		formatString: #,0
+		formatString: #,0" TRY"
 		lineageTag: 7c063216-a9ce-4254-a56c-a8f22ef58c85
 
 	measure 'Unavailable-day Rate' = ```
@@ -350,6 +350,50 @@ table _Measures
 			)
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 980c4b89-e25b-4321-93c8-a71cb3ab3fe5
+
+	measure 'Reviews Same Period' =
+			
+			VAR y = SELECTEDVALUE ( dim_date[year_num] )
+			RETURN
+			    CALCULATE ( [Reviews], DATESBETWEEN ( dim_date[full_date], DATE ( y, 1, 1 ), DATE ( y, 9, 28 ) ) )
+		formatString: #,0
+		lineageTag: 61d4f8e5-78c9-41c0-bd13-5f3817bd231d
+
+	measure 'Unavailable-day Rate 50+ Listings' =
+			
+			IF ( [Total Listings] >= 50, [Unavailable-day Rate] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ea6c87a5-1c75-484e-a674-bdc98eae5976
+
+	measure 'Licence Info Share Under 100 Nights' =
+			
+			VAR shortTerm = CALCULATE ( [Total Listings], dim_listing[is_long_min_stay] = FALSE () )
+			VAR withInfo =
+			    CALCULATE (
+			        [Total Listings],
+			        dim_listing[is_long_min_stay] = FALSE (),
+			        dim_listing[license_status] <> "Missing"
+			    )
+			RETURN
+			    DIVIDE ( withInfo, shortTerm )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 26ee4ccb-f253-4009-93fa-efd612f730b4
+
+	measure 'Cumulative Listing Share' =
+			
+			MAX ( dim_host[cumulative_listing_share] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c0f1c487-f1b3-4fb8-b4f0-44a48a73637a
+
+	measure 'Listings and Share' =
+			
+			FORMAT ( [Total Listings], "#,0" ) & " (" & FORMAT ( [Neighbourhood Listing Share], "0.0%" ) & ")"
+		lineageTag: 3bcdcab4-65f8-4e0a-8ba5-f23a2ed19d21
+
+	measure 'Selected Neighbourhood' =
+			
+			SELECTEDVALUE ( dim_neighbourhood[neighbourhood], "Istanbul" )
+		lineageTag: eec632c7-106a-47e0-87e7-785c44cb42b5
 
 	partition _Measures = m
 		mode: import

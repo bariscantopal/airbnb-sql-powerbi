@@ -273,6 +273,12 @@ table dim_listing
 		lineageTag: ad852406-a52a-40de-8342-dfe04d3cfc78
 		summarizeBy: none
 
+	column superhost_label = IF ( dim_listing[is_superhost], "Superhost", "Other host" )
+		lineageTag: f9b34099-95fc-42de-a564-7de10e5bbd92
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_listing = m
 		mode: import
 		source =
