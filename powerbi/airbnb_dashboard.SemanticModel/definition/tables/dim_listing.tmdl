@@ -258,9 +258,9 @@ table dim_listing
 			```
 		formatString: #,0
 		lineageTag: f71137de-4e67-4119-9823-89e8edd6e9fc
-		summarizeBy: sum
+		summarizeBy: none
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition dim_listing = m
 		mode: import

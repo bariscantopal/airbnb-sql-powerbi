@@ -128,9 +128,8 @@ table _Measures
 		lineageTag: 521babbd-d142-4ab1-b0d4-db9035ae27a5
 
 	measure 'Average Rating' = CALCULATE ( AVERAGE ( dim_listing[review_scores_rating] ), dim_listing[is_long_min_stay] = FALSE () )
+		formatString: 0.00
 		lineageTag: 52eaa44b-2235-4b92-854b-3a68d86142ab
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Median Price per Person' = ```
 			
