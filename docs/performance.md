@@ -145,3 +145,22 @@ The slowest analysis query, Q12a (`sql/04_analysis/q12_monthly_availability.sql`
 | After (clustered columnstore) | 0.92 s | calendar 1,892 (lob), listings 1,170, dim_date 69 |
 
 Most of the remaining time is the Hash Aggregate (0.76 s), which an index would not reduce. The columnstore decision in 10.1 is what made the real workload fast.
+
+# Power BI: Performance Analyzer
+
+Measured in Power BI Desktop (View > Performance analyzer > Refresh visuals), 2026-12-01, Import mode.
+
+Overview page, one KPI card:
+
+| Step | Duration (ms) |
+|---|---:|
+| DAX query | 8 |
+| Visual display | 85 |
+| Other | 2,214 |
+| Total | 2,306 |
+
+- Every data visual on the page took about 2.3 s in total; buttons and text boxes about 0.1 s.
+- Almost all of the time is "Other": the visual waits while the other visuals on the page (including the map) load. The DAX queries themselves take milliseconds.
+- The Guests page showed the same pattern.
+- No measure needed rewriting.
+
