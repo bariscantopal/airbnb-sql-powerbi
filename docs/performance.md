@@ -164,3 +164,16 @@ Overview page, one KPI card:
 - The Guests page showed the same pattern.
 - No measure needed rewriting.
 
+# Silver load: index before or after the load?
+
+`silver.load_silver` reloads `silver.calendar` (9.9M rows) with `TRUNCATE` + `INSERT`. The clustered columnstore index can stay on the table during the load, or be dropped and rebuilt afterwards. Both were measured on 2026-12-01.
+
+| Approach | Duration |
+|---|---:|
+| Index kept, insert straight into the columnstore (current procedure) | ~24 s |
+| Drop index, insert into a heap, rebuild the index | 25.2 s + 12.3 s = ~37.4 s |
+
+- A large `INSERT` into a columnstore table compresses rows in groups of about one million as it writes, so no separate build step is needed.
+- Loading into a heap and building the index afterwards writes the data twice.
+- Decision: keep the index in `sql/02_silver/ddl_silver.sql` and load straight into it.
+- The 24 s figure comes from `etl.load_log` (whole seconds); the heap test was timed in milliseconds. The 13 s gap is far larger than the rounding.

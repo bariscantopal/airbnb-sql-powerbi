@@ -1,5 +1,23 @@
 # airbnb-sql-powerbi
 
+## Running the pipeline
+
+One command reloads everything from the raw CSV files:
+
+```sql
+EXEC etl.run_all;   -- bronze.load_bronze -> silver.load_silver -> silver.run_dq_checks
+```
+
+| Step | Script | What it does |
+|---|---|---|
+| Setup (once) | `sql/00_setup/init_database.sql`, `create_etl_tables.sql` | Database, schemas, log tables |
+| Setup (once) | `sql/01_bronze/ddl_*.sql`, `sql/02_silver/ddl_silver.sql` | Bronze and silver tables with their indexes |
+| Setup (once) | `sql/03_gold/*.sql` | Gold views and the date table (build order in [docs/data_dictionary.md](docs/data_dictionary.md)) |
+| Procedures | `load_bronze.sql`, `load_silver.sql`, `dq_checks_silver.sql`, `sql/00_setup/run_all.sql` | Load and check procedures |
+| Run | `EXEC etl.run_all;` | Full reload; every step writes rows and duration to `etl.load_log`, checks go to `etl.dq_results` |
+
+Last full run (2026-12-01): 10 load steps OK in about 65 seconds (bronze 13 s, silver 52 s); 10 of 11 quality checks PASS, 1 WARN (listings without a price, 9.8%). Gold is made of views, so it is current as soon as silver is reloaded.
+
 ## Bronze layer load results
 
 All four raw CSV files are loaded as-is with `BULK INSERT` by the `bronze.load_bronze` procedure (`sql/01_bronze/load_bronze.sql`). Row counts were checked against the source files; durations come from `etl.load_log`.

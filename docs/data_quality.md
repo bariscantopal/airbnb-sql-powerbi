@@ -1,6 +1,6 @@
 # Data Quality Report — Silver Layer
 
-Checks are defined in `sql/02_silver/dq_checks_silver.sql`.
+Checks are defined in the `silver.run_dq_checks` procedure (`sql/02_silver/dq_checks_silver.sql`), which `etl.run_all` calls after every silver load.
 Each run appends results to `etl.dq_results`, so the table keeps a run history.
 
 **Status rules**
