@@ -434,6 +434,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Room type share'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

@@ -224,6 +224,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'KPI card: Top 10% hosts'' share of listings'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

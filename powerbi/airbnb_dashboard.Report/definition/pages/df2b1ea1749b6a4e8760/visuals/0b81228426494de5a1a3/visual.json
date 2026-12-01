@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0b81228426494de5a1a3",
   "position": {
-    "x": 976,
-    "y": 437,
+    "x": 679,
+    "y": 204,
     "z": 10000,
-    "height": 219,
-    "width": 281,
+    "height": 218,
+    "width": 577,
     "tabOrder": 10000
   },
   "visual": {
@@ -79,7 +79,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -105,7 +105,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -407,6 +407,19 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Share of reviews by month, 2023-2025'"
                 }
               }
             }

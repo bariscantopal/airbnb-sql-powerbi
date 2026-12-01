@@ -224,6 +224,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'KPI card: Price per person, 2 → 4 guests'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

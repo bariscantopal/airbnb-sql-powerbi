@@ -55,3 +55,31 @@ Findings so far:
 - **The forward calendar shows booking horizon, not seasonality:** for listings with open calendars, unavailability falls from 45% (next days) to under 1% (11 months ahead). In the full data, fully unavailable listings jump at 3, 6 and 9 months after the scrape, which points to host calendar windows.
 - **Seasonality from reviews (2023-2025):** lowest share in February (5.7%), highest in October (10.4%).
 - **Missing licences cluster in long-stay listings:** among listings with a 100+ night minimum stay, 95.2% have no licence number, versus 0.5% for shorter stays (correlation, not causation).
+
+## Dashboard
+
+Power BI report (`powerbi/airbnb_dashboard.pbip`, PBIP format: model in TMDL, report in PBIR JSON). Seven pages, one finding per page; every number is checked against the SQL analysis in [docs/validation.md](docs/validation.md) (48 of 48 numeric measures match).
+
+![Dashboard tour](powerbi/screenshots/dashboard_tour.gif)
+
+| Page | Audience | Finding |
+|---|---|---|
+| Overview | everyone | Professional hosts (13% of hosts) hold 55% of Istanbul's Airbnb listings |
+| Demand and price | investor | Reviews up 35% in 2026 vs the same period of 2025 |
+| Competition and regulation | investor | The top 10% of hosts hold 49% of listings; 95% of 100+ night listings lack licence info |
+| Hosts | host | Superhost entire homes are 32% pricier (median) and rated 4.83 vs 4.51 |
+| Guests | guest | Adalar is the priciest district (6,688 TRY); Fatih, the 2nd-largest market, costs 3,602 |
+| Neighbourhood detail | everyone | Drill-through: any neighbourhood compared with Istanbul |
+| Method and data | recruiter, technical reader | 10.6 million rows cleaned in SQL Server and checked against Power BI |
+
+Interaction: page menu on the left, a Reset button per page (bookmark), right-click a neighbourhood -> Drill through -> Neighbourhood detail, and a neighbourhood tooltip page on the neighbourhood charts and maps.
+
+![Overview](powerbi/screenshots/page0_overview.png)
+![Demand and price](powerbi/screenshots/page1_demand.png)
+![Competition and regulation](powerbi/screenshots/page2_competition.png)
+![Hosts](powerbi/screenshots/page3_hosts.png)
+![Guests](powerbi/screenshots/page4_guests.png)
+![Neighbourhood detail (drill-through, Kadikoy)](powerbi/screenshots/page5_neighbourhood_detail.png)
+![Method and data](powerbi/screenshots/page6_method.png)
+
+Measures and their formulas: [docs/measures.md](docs/measures.md). Design rules: [docs/design_system.md](docs/design_system.md).

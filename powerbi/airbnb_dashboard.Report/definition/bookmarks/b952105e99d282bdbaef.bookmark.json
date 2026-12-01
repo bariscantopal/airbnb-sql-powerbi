@@ -1,0 +1,450 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Reset - Competition and regulation",
+  "name": "b952105e99d282bdbaef",
+  "options": {
+    "targetVisualNames": [],
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "b1fe823e8b731d5f5541",
+    "sections": {
+      "b1fe823e8b731d5f5541": {
+        "visualContainers": {
+          "017836466025981c349e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "075866510f1c2478002a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "0aa947e8440bbb089160": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4f4e01a6727e810f1d96",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_host"
+                        }
+                      },
+                      "Property": "host_rank_pct"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a5ebd56b8c0d6dacfaea",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Cumulative Listing Share"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_host"
+                        }
+                      },
+                      "Property": "host_rank_pct"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_host"
+                        }
+                      },
+                      "Property": "host_rank_pct"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "140c0d0b9fe8c375a669": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "2abee7b6ed5f65ff08d5": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "2b141e72008334139673": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "fa8af29d8dbd63f389a7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Licence Info Share Under 100 Nights"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "678e7327ccf2368cfe9c": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ddc4fdd12c1a054bdeb3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "license_status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1dd9c604cdfce1d05d5f",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Listing Share"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredBarChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Listing Share"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "license_status"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "7d5130e68bde462e7aca": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "8a2f8314d48252265547": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "121a73ccdfbf52e11b13",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "min_stay_band"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2bb49e7cb876a134baed",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "license_status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3d1514595cdc27df8ebb",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Total Listings"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "hundredPercentStackedBarChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "min_stay_band"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "min_stay_band"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8e087c86801a43a8bbdd": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "da7a3d224f92052295f2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "e52c6dd799f94fe3caee": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a78a13f663ceff487fa5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "TOP 10% Hosts Share"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "e6c3cca6e6a6ad62e63f": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ea993dc359c0658c1739": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f35cfae8d160fe4c2541",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "min_stay_band"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a28807dc6076ca045ba8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Total Listings"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "min_stay_band"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_listing"
+                        }
+                      },
+                      "Property": "min_stay_band"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "fc762f3a469c59b6fac6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6dff6210d452b3cbf3d7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Largest Host Listings"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

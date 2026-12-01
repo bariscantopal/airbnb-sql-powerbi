@@ -3,10 +3,10 @@
   "name": "fc52ec27d03136cea61f",
   "position": {
     "x": 679,
-    "y": 204,
+    "y": 437,
     "z": 8000,
-    "height": 218,
-    "width": 577,
+    "height": 219,
+    "width": 281,
     "tabOrder": 8000
   },
   "visual": {
@@ -92,6 +92,13 @@
               "expr": {
                 "Literal": {
                   "Value": "29.121953319942804D"
+                }
+              }
+            },
+            "showStylePicker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -322,7 +329,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Map: colour = median nightly price (darker = pricier)'"
+                  "Value": "'Median price map (darker = pricier)'"
                 }
               }
             },
@@ -368,6 +375,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'e6d2127b8beaae581b38'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Map: colour = median nightly price (darker = pricier)'"
                 }
               }
             }

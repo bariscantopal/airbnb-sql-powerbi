@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Active Listings",
               "nativeQueryRef": "Active Listings",
-              "displayName": "Active listings"
+              "displayName": "Active listings (45% of all)"
             }
           ]
         }
@@ -219,6 +219,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'KPI card: Active listings (45% of all)'"
                 }
               }
             }

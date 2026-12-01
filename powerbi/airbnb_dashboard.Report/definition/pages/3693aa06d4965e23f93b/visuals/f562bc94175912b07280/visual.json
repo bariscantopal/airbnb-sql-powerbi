@@ -231,6 +231,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'KPI card: Listings (share of all)'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }

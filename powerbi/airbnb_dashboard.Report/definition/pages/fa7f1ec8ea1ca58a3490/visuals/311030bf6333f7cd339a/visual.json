@@ -224,6 +224,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'KPI card: Median price, short-term (TRY)'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   }
