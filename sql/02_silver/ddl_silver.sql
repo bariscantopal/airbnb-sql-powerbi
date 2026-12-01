@@ -1,3 +1,10 @@
+-- Silver layer setup: creates the six silver tables and their indexes.
+-- Run once before the first load, or to rebuild the silver schema from scratch.
+-- WARNING: drops and recreates the tables, so all silver data is lost.
+-- Loading is done by silver.load_silver (load_silver.sql).
+USE AirbnbDWH;
+GO
+
 IF OBJECT_ID('silver.listings') IS NOT NULL DROP TABLE silver.listings;
 CREATE TABLE silver.listings (
     listing_id                   BIGINT        NOT NULL PRIMARY KEY,
@@ -42,5 +49,62 @@ CREATE TABLE silver.listings (
     is_active                    BIT           NOT NULL DEFAULT 0,
     is_long_min_stay             BIT           NOT NULL DEFAULT 0,
     dwh_load_date                DATETIME2     NOT NULL DEFAULT SYSDATETIME()
+);
+GO
+
+IF OBJECT_ID('silver.listing_amenities') IS NOT NULL DROP TABLE silver.listing_amenities;
+CREATE TABLE silver.listing_amenities (
+    listing_id BIGINT        NOT NULL,
+    amenity    NVARCHAR(300) NOT NULL
+);
+GO
+
+CREATE CLUSTERED INDEX cix_listing_amenities ON silver.listing_amenities (listing_id);
+GO
+
+IF OBJECT_ID('silver.listing_features') IS NOT NULL DROP TABLE silver.listing_features;
+CREATE TABLE silver.listing_features (
+    listing_id           BIGINT NOT NULL PRIMARY KEY,
+    has_wifi             INT    NULL,
+    has_air_conditioning INT    NULL,
+    has_kitchen          INT    NULL,
+    has_washer           INT    NULL,
+    has_parking          INT    NULL,
+    has_pool             INT    NULL,
+    has_balcony          INT    NULL
+);
+GO
+
+IF OBJECT_ID('silver.calendar') IS NOT NULL DROP TABLE silver.calendar;
+CREATE TABLE silver.calendar (
+    listing_id     BIGINT  NOT NULL,
+    calendar_date  DATE    NOT NULL,
+    is_available   BIT     NOT NULL,
+    minimum_nights INT     NULL,
+    maximum_nights INT     NULL
+);
+GO
+
+CREATE CLUSTERED COLUMNSTORE INDEX ccix_calendar ON silver.calendar;
+GO
+
+IF OBJECT_ID('silver.reviews') IS NOT NULL DROP TABLE silver.reviews;
+CREATE TABLE silver.reviews (
+    review_id      BIGINT        NOT NULL PRIMARY KEY,
+    listing_id     BIGINT        NOT NULL,
+    review_date    DATE          NOT NULL,
+    reviewer_id    BIGINT        NULL,
+    comment_text   NVARCHAR(MAX) NULL,
+    comment_length INT           NULL
+);
+GO
+
+CREATE NONCLUSTERED INDEX ix_reviews_listing ON silver.reviews (listing_id) INCLUDE (review_date);
+GO
+
+IF OBJECT_ID('silver.neighbourhoods') IS NOT NULL DROP TABLE silver.neighbourhoods;
+CREATE TABLE silver.neighbourhoods (
+    neighbourhood_group NVARCHAR(200) NULL,
+    neighbourhood       NVARCHAR(200) NULL
 );
 GO
