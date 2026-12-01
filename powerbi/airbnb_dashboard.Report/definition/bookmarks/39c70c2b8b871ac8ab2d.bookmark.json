@@ -7,7 +7,7 @@
     "preserveNewVisualVisibility": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "df2b1ea1749b6a4e8760",
     "sections": {
       "df2b1ea1749b6a4e8760": {
@@ -599,23 +599,6 @@
             }
           }
         }
-      }
-    },
-    "objects": {
-      "merge": {
-        "outspacePane": [
-          {
-            "properties": {
-              "expanded": {
-                "expr": {
-                  "Literal": {
-                    "Value": "true"
-                  }
-                }
-              }
-            }
-          }
-        ]
       }
     }
   }

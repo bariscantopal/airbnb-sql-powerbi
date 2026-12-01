@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_neighbourhood.neighbourhood",
               "nativeQueryRef": "neighbourhood",
-              "displayName": "Neighbourhood",
-              "active": true
+              "active": true,
+              "displayName": "Neighbourhood"
             }
           ]
         },
@@ -518,7 +518,7 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'ReportPage'"
+                  "Value": "'Canvas'"
                 }
               }
             },
@@ -551,6 +551,7 @@
   "filterConfig": {
     "filters": [
       {
+        "name": "039590487716b30b1626",
         "field": {
           "Measure": {
             "Expression": {
@@ -595,8 +596,7 @@
               }
             }
           ]
-        },
-        "name": "039590487716b30b1626"
+        }
       }
     ]
   }

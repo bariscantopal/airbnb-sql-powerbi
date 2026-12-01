@@ -372,10 +372,10 @@ table _Measures
 			    CALCULATE (
 			        [Total Listings],
 			        dim_listing[is_long_min_stay] = FALSE (),
-			        dim_listing[license_status] <> "Missing"
+			        KEEPFILTERS ( dim_listing[license_status] <> "Missing" )
 			    )
 			RETURN
-			    DIVIDE ( withInfo, shortTerm )
+			    DIVIDE ( withInfo + 0, shortTerm )
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 26ee4ccb-f253-4009-93fa-efd612f730b4
 

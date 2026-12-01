@@ -74,6 +74,8 @@ Power BI report (`powerbi/airbnb_dashboard.pbip`, PBIP format: model in TMDL, re
 
 Interaction: page menu on the left, a Reset button per page (bookmark), right-click a neighbourhood -> Drill through -> Neighbourhood detail, and a neighbourhood tooltip page on the neighbourhood charts and maps.
 
+![Interaction demo: tooltip, drill-through, page menu and Reset](powerbi/screenshots/interaction_demo.gif)
+
 ![Overview](powerbi/screenshots/page0_overview.png)
 ![Demand and price](powerbi/screenshots/page1_demand.png)
 ![Competition and regulation](powerbi/screenshots/page2_competition.png)

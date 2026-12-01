@@ -497,7 +497,7 @@ RETURN DIVIDE ( longStayMissing, longStayListings)
 
 ### Licence Info Share Under 100 Nights
 
-Share of short-term listings that show licence information (status is not Missing: Has number, Non-real estate or Exempt).
+Share of short-term listings that show licence information (status is not Missing: Has number, Non-real estate or Exempt). KEEPFILTERS keeps a licence-status selection (e.g. a click on a chart), so the share stays between 0% and 100%; `+ 0` shows 0% instead of blank when no listing has licence information.
 
 - Scope: Listings with a minimum stay under 100 nights (17,325).
 - Format: `0.0%;-0.0%;0.0%`
@@ -508,10 +508,10 @@ VAR withInfo =
     CALCULATE (
         [Total Listings],
         dim_listing[is_long_min_stay] = FALSE (),
-        dim_listing[license_status] <> "Missing"
+        KEEPFILTERS ( dim_listing[license_status] <> "Missing" )
     )
 RETURN
-    DIVIDE ( withInfo, shortTerm )
+    DIVIDE ( withInfo + 0, shortTerm )
 ```
 
 ### Cumulative Listing Share
