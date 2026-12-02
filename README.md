@@ -104,14 +104,14 @@ Eight findings, each with observation, evidence, so what, recommendation and lim
 2. **An unavailable day is not a booked day:** listings without a price are 9.8% of listings but hold 26.5% of unavailable days, and 87.9% of them had no review in the last year. → Remove listings without a price and inactive listings before reading unavailable-day rates.
 
 **Hosts**
-3. **The Superhost price premium is mixed:** +24.7% for entire homes, but Superhost private rooms are 5.5% cheaper. → Do not chase the badge first; keep a consistent standard.
+3. **The Superhost price premium is mixed:** the median price is 31.5% higher for Superhost entire homes, but Superhost private rooms are 2.8% cheaper. → Do not chase the badge first; keep a consistent standard.
 4. **The first two years are the hardest:** hosts with 0-21 months of tenure average 4.43 versus about 4.60, then ratings stay flat. → Learn from experienced hosts and focus on cleanliness.
 5. **Cleanliness and value separate good and poor listings:** they are the weakest sub-scores (4.57, 4.56) and show the largest gaps between high- and low-rated listings (about 1 point). → Put more weight on cleanliness and value for money.
 
 **Guests**
 6. **Larger homes are cheaper per person:** the price per person falls 22% from 2 to 4 guests, then stays flat after 6. → Groups should stay together in one home.
 7. **Demand peaks in September-October:** February has the lowest share of reviews (5.7%), October the highest (10.4%). → Book early for September-October and summer.
-8. **The forward calendar shows booking lead time, not seasons:** unavailability falls from 24% next month to 0.7% twelve months ahead, with no summer rise. → Judge busy months from review seasonality, not from the calendar.
+8. **The forward calendar shows booking lead time, not seasons:** for listings with an open calendar, unavailability falls from 24.0% in October 2026 to 0.7% in August 2027, with no summer rise. → Judge busy months from review seasonality, not from the calendar.
 
 ## 7. Dashboard
 

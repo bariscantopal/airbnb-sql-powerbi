@@ -36,8 +36,8 @@ All findings describe relationships in one snapshot. None of them proves cause a
 
 ### 3. The Superhost price premium is mixed
 
-- **Observation:** Among short-term listings (minimum stay under 100 nights, 17,325 listings), 33% belong to Superhosts. Their average price is 25.8% higher and they have about 2.3 times as many reviews. With room type held constant, the picture changes: the premium exists only for entire homes (+24.7%); Superhost private rooms are 5.5% cheaper.
-- **Evidence:** Q6, `sql/04_analysis/q06_superhost.sql` (Q6b short-term listings, Q6c by room type).
+- **Observation:** Among short-term listings (minimum stay under 100 nights, 17,325 listings), 33% belong to Superhosts, and Superhost listings have about 2.3 times as many reviews. Their median price is 38.2% higher, but part of this is room-type mix: 85% of Superhost listings are entire homes, versus 65% for other hosts. With room type held constant, the premium exists only for entire homes (median 5,761 vs 4,383 TRY, +31.5%); Superhost private rooms are slightly cheaper (3,088 vs 3,177 TRY, -2.8%).
+- **Evidence:** Q6, `sql/04_analysis/q06_superhost.sql` (Q6b: share and reviews of short-term listings; Q6d and Q6e: median prices of listings with a price, outliers excluded).
 - **So what:** Being a Superhost does not by itself make a listing more expensive. Hosts who have been on Airbnb for a long time and have high ratings are the ones who can become Superhosts, and they may already charge more.
 - **Recommendation:** New hosts should not chase the badge first. They should keep their own standard and serve guests as well as possible.
 - **Limitation:** Correlation, not causation. The data cannot separate the effect of the badge from the effect of larger or better homes. Price is the listed price, not earnings; occupancy is unknown.
@@ -80,7 +80,7 @@ All findings describe relationships in one snapshot. None of them proves cause a
 
 ### 8. The forward calendar shows booking lead time, not seasons
 
-- **Observation:** For listings with a price whose calendar is open until September 2027 (17,794 listings), the unavailable-day rate is 24% in the first month and falls every month to 0.7% in the twelfth. There is no summer rise. In addition, the number of fully unavailable listings jumps exactly at 3, 6 and 9 months, which points to host calendar windows (for example, "open only the next 3 months").
+- **Observation:** For listings with a price whose calendar is open until September 2027 (17,794 listings), the unavailable-day rate is 24.0% in October 2026, the first full month, and falls every month to 0.7% in August 2027, the last full month (September 2026 and September 2027 are partial and not used). There is no summer rise. Across all listings with a price, the rate instead jumps at the 6- and 9-month marks (March to April 2027: 10.5% to 14.0%; June to July 2027: 16.3% to 27.0%), because many hosts open their calendar only 3, 6 or 9 months ahead and later days show as unavailable.
 - **Evidence:** Q12, `sql/04_analysis/q12_monthly_availability.sql` (Q12a all priced listings, Q12b listings with a 12-month calendar); `gold.fact_calendar_monthly`.
 - **So what:** The closer the dates, the higher the unavailable-day rate, because most bookings are made as the dates approach. Far-away months look empty even if they will be busy.
 - **Recommendation:** To judge how busy a month will be, use the seasonality measured from reviews (finding 7), not the forward calendar.
