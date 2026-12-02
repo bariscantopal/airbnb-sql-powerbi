@@ -25,7 +25,7 @@ All findings describe relationships in one snapshot. None of them proves cause a
 ### 2. An unavailable day is not a booked day
 
 - **Observation:** Listings without a price are 9.8% of listings (2,679) but hold 26.5% of all unavailable calendar days. 87.9% of them had no review in the last 12 months, versus 51.1% of listings with a price. Many unavailable days are most likely blocked by the host, not booked.
-- **Evidence:** `gold.fact_calendar` + `gold.dim_listing`, 9.9M calendar days. Q2 (`q02_unavailable_rate.sql`) therefore uses priced days only.
+- **Evidence:** Q2c, `sql/04_analysis/q02_unavailable_rate.sql` (`gold.fact_calendar` + `gold.dim_listing`, 9.9M calendar days). For this reason Q2a and Q2b use priced days only.
 - **So what:** The unavailable-day rate does not show for certain that a listing is booked. A host who simply did not open the calendar also creates unavailable days, so the raw rate overstates demand.
 - **Recommendation:** Remove listings without a price and inactive listings before reading unavailable-day rates. In this project, using priced days only lowers the overall rate from 21.4% to 17.5%.
 - **Limitation:** The data does not record why a day is unavailable (booking or host block). "Most likely blocked" is an inference, not a measured fact.

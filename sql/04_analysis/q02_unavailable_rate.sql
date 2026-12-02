@@ -116,3 +116,64 @@ Sultangazi            17           6205                 18.5                    
 Cekmekoy              54          19710                 14.1                     6.4
 Bayrampasa            41          14965                  8.5                     4.7
 */
+/*
+=====================================================================
+Q2c. Who holds the unavailable days? (added 2026-12-02)
+---------------------------------------------------------------------
+Purpose
+- Evidence for insight 2 in docs/insights.md: an unavailable day is
+  not a booked day.
+
+Definitions
+- price_group from gold.dim_listing: 'No price' (price IS NULL),
+  'Price outlier' (is_price_outlier = 1), 'Priced' (the rest).
+- unavailable_days: calendar days with is_available = 0
+  (gold.fact_calendar, 2026-09-28 to 2027-09-28).
+- pct_no_review_12m: listings with number_of_reviews_ltm = 0.
+
+Finding
+- Listings without a price are 9.8% of listings but hold 26.5% of
+  all unavailable days; 87.9% of them had no review in the last
+  12 months (priced listings: 51.1%). Their unavailable days are
+  most likely blocked by the host, not booked. This is why Q2a/Q2b
+  use priced days only.
+- Price outliers hold only 0.3% of unavailable days, but 78.5% of
+  them had no review in the last 12 months: their calendars are
+  mostly open.
+=====================================================================
+*/
+
+WITH g AS (
+    SELECT listing_id,
+           CASE WHEN price IS NULL          THEN 'No price'
+                WHEN is_price_outlier = 1   THEN 'Price outlier'
+                ELSE                             'Priced' END AS price_group,
+           number_of_reviews_ltm
+    FROM gold.dim_listing
+),
+c AS (
+    SELECT listing_id,
+           SUM(CASE WHEN is_available = 0 THEN 1 ELSE 0 END) AS unavailable_days
+    FROM gold.fact_calendar
+    GROUP BY listing_id
+)
+SELECT g.price_group,
+       COUNT(*) AS listings,
+       CAST(100.0 * COUNT(*) / SUM(COUNT(*)) OVER () AS DECIMAL(5,1)) AS pct_listings,
+       SUM(c.unavailable_days) AS unavailable_days,
+       CAST(100.0 * SUM(c.unavailable_days) / SUM(SUM(c.unavailable_days)) OVER () AS DECIMAL(5,1)) AS pct_unavailable_days,
+       CAST(100.0 * SUM(CASE WHEN g.number_of_reviews_ltm = 0 THEN 1 ELSE 0 END) / COUNT(*) AS DECIMAL(5,1)) AS pct_no_review_12m
+FROM g
+JOIN c ON c.listing_id = g.listing_id
+GROUP BY g.price_group
+ORDER BY listings DESC;
+
+/*
+Result (data snapshot: 2026-09-28)
+
+Q2c
+price_group    listings  pct_listings  unavailable_days  pct_unavailable_days  pct_no_review_12m
+Priced         24307     89.3          1552600           73.1                  51.1
+No price       2679      9.8           563207            26.5                  87.9
+Price outlier  246       0.9           6868              0.3                   78.5
+*/

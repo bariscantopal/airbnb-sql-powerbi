@@ -150,7 +150,7 @@ All 27,232 listings are kept so that availability analysis covers the full marke
 
 ## Interpretation notes
 
-- **Unavailable is not booked.** An unavailable day may be booked or blocked by the host. Listings without a price are 9.8% of listings but hold 26.5% of all unavailable days; 87.9% of them had no review in the last 12 months, which suggests mostly blocked calendars.
+- **Unavailable is not booked.** An unavailable day may be booked or blocked by the host. Listings without a price are 9.8% of listings but hold 26.5% of all unavailable days; 87.9% of them had no review in the last 12 months, which suggests mostly blocked calendars (query: Q2c in `sql/04_analysis/q02_unavailable_rate.sql`).
 - **`est_revenue` is not a forecast.** It is price x unavailable days as of the scrape date: it includes host-blocked days and excludes bookings made after the scrape. Use it for comparisons between groups, not as an absolute market size.
 - **The forward calendar shows booking horizon, not seasonality.** Among the 18,830 listings with calendars open to the end of the window, unavailability falls from 45% (next days) to under 1% (11 months ahead). In the full data, fully unavailable listings jump at 3, 6 and 9 months after the scrape (January, April, July), which points to host calendar windows.
 - **Seasonality comes from reviews.** In 2023-2025, monthly review share ranges from 5.7% (February) to 10.4% (October); demand is lowest in January-March and highest in September-October. Reviews are a proxy for stays.
