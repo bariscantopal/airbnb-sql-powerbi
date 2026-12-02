@@ -18,7 +18,8 @@
 - **Q2.** What share of days is unavailable, by neighbourhood and room type?
 - **Q3.** How has the number of reviews changed over the years? (Reviews are a demand signal.)
 - **Q4.** How professional is the market? What share of listings belongs to hosts with 5 or more listings?
-- **Q5.** What share of listings has a minimum stay of 30+ nights? What share has license information?
+- **Q5.** What share of listings has a minimum stay of 100+ nights? What share has license information?
+  (Planned as 30+ nights. The data showed the real threshold is 100: 91.7% of the listings with a minimum stay of 100+ nights require exactly 100, the same threshold as Law No. 7464.)
 
 ### Host
 
@@ -31,7 +32,8 @@
 
 - **Q10.** Which neighbourhoods are the most and least expensive (median price)? Where are the listings concentrated?
 - **Q11.** How do the nightly price and the price per person change with capacity (number of guests)?
-- **Q12.** In the next 12 months, which months have the most and the fewest available days? (Investors can also use this to understand seasonality.)
+- **Q12.** In the next 12 months, which months have the most and the fewest available days?
+  (Result: the forward calendar shows how early guests book, not seasonality. Seasonality is measured from reviews instead, in Q12c.)
 
 ## KPI Definitions
 
@@ -46,8 +48,8 @@ Each KPI is defined once here and used the same way in the whole project.
 | Superhost rate | Listings with a superhost host, divided by listings with known superhost status. Counted per listing, not per host. | Q6 | One superhost with 3 listings counts as 3 listings. |
 | Professional host share | Listings of hosts with 5 or more listings, divided by all listings. | Q4 | The threshold of 5 is a choice. Only Istanbul listings in this dataset are counted. |
 | Yearly review count | Number of reviews written in each year. | Q3 | A review covers only part of all stays. It is a demand signal, not total demand. |
-| Estimated revenue (upper bound) | Sum of list prices of the days with available = f. | Dashboard | Not real revenue. Blocked days and real booking prices are unknown. |
-| RevPAL | Estimated revenue divided by total listing-days. Adapted from RevPAR in hotels (Revenue Per Available Listing). | Dashboard | Based on estimated revenue, so it is a comparison measure, not real income. |
+| Estimated revenue (upper bound) | Sum of list prices of the days with available = f. | Defined but not used in the dashboard | Not real revenue. Blocked days and real booking prices are unknown. |
+| RevPAL | Estimated revenue divided by total listing-days. Adapted from RevPAR in hotels (Revenue Per Available Listing). | Defined but not used in the dashboard | Based on estimated revenue, so it is a comparison measure, not real income. |
 
 ## Assumptions and Limitations
 
