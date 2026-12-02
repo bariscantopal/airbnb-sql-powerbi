@@ -8,7 +8,7 @@ Each run appends results to `etl.dq_results`, so the table keeps a run history.
 - **WARN**: failed rows < 10% of the table (used only where the issue is a known source characteristic)
 - **FAIL**: otherwise
 
-## Results (run date: 2026-11-10)
+## Results (first run: 2026-11-10; same results on the latest run, 2026-12-01, via `EXEC etl.run_all`)
 
 | # | Check | Failed rows | Status |
 |---|-------|------------:|:------:|

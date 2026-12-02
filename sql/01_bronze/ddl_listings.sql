@@ -1,10 +1,13 @@
 -- Bronze layer: raw listings table (all columns NVARCHAR(MAX), no transformation)
+USE AirbnbDWH;
+GO
+
 IF OBJECT_ID ('bronze.airbnb_listings') IS NOT NULL
-DROP TABLE bronze.airbnb_listings
+DROP TABLE bronze.airbnb_listings;
 GO
 
 CREATE TABLE bronze.airbnb_listings (
-     [id] NVARCHAR(MAX) NULL,
+    [id] NVARCHAR(MAX) NULL,
     [listing_url] NVARCHAR(MAX) NULL,
     [scrape_id] NVARCHAR(MAX) NULL,
     [last_scraped] NVARCHAR(MAX) NULL,

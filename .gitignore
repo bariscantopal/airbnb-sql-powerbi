@@ -1,11 +1,11 @@
-# ham veri ve buyuk dosyalar
+# raw data and large files
 *.csv
 *.csv.gz
 *.gz
 *.bak
 *.mdf
 *.ldf
-# gecici dosyalar
+# temporary files
 ~$*
 *.tmp
 .vscode/

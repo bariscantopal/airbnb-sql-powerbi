@@ -19,8 +19,10 @@ Source: Inside Airbnb, Istanbul, scraped 2026-09-28/29. All prices are in Turkis
 
 - `dim_neighbourhood` 1 → N `dim_listing` on `neighbourhood_key`
 - `dim_host` 1 → N `dim_listing` on `host_id`
-- `dim_listing` 1 → N `fact_calendar`, `fact_calendar_monthly`, `fact_reviews` on `listing_id`
-- `dim_date[full_date]` 1 → N `fact_calendar[calendar_date]`, `fact_reviews[review_date]`, `fact_calendar_monthly[month_start]`
+- `dim_listing` 1 → N `fact_calendar_monthly`, `fact_reviews` on `listing_id`
+- `dim_date[full_date]` 1 → N `fact_calendar_monthly[month_start]`, `fact_reviews[review_date]`
+- `gold.fact_calendar` (9.9M rows) is not loaded into Power BI: the report uses the monthly summary, which gives the same totals.
+- `SubScores` is a small helper table inside Power BI (the six rating sub-score names for one chart); it has no relationship.
 
 ### Build order
 

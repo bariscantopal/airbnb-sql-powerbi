@@ -1,6 +1,6 @@
 # Dashboard storyboard
 
-Plan for every Power BI page, written before building it.
+Plan for every Power BI page, written before building it. The built pages follow it closely; small layout changes made while building are visible in `powerbi/screenshots/`.
 Each page tells one finding from `sql/04_analysis` to one audience.
 
 - Data snapshot: 2026-09-28 (Inside Airbnb, Istanbul)
@@ -119,7 +119,7 @@ Each page tells one finding from `sql/04_analysis` to one audience.
 - Caveat (footer note):
   - Prices are median nightly listing prices of short-term listings; the capacity chart uses entire homes only
   - Seasonality is measured from reviews, a demand proxy; the forward calendar shows how early people book, not seasonality
-- Source: q10_neighbourhood_price.sql (Q10a), q11_capacity_price.sql, q12_monthly_availability.sql (Q12a; seasonality query to be added as Q12c), q01_room_type_share.sql (Q1b)
+- Source: q10_neighbourhood_price.sql (Q10a), q11_capacity_price.sql, q12_monthly_availability.sql (Q12a; seasonality in Q12c), q01_room_type_share.sql (Q1b)
 
 ## Page 5 - Neighbourhood detail (drill-through)
 - Audience: everyone
@@ -147,7 +147,7 @@ Each page tells one finding from `sql/04_analysis` to one audience.
 - Caveat (footer note):
   - Neighbourhoods with fewer than 50 listings have few data points; their numbers are less reliable
   - Prices are median nightly listing prices of short-term listings; unavailable days are not bookings
-- Source: q10_neighbourhood_price.sql (Q10a; neighbourhood profile query to be added as Q10e), q02_unavailable_rate.sql (Q2b), q12_monthly_availability.sql (Q12c)
+- Source: q10_neighbourhood_price.sql (Q10a; neighbourhood profile in Q10e), q02_unavailable_rate.sql (Q2b), q12_monthly_availability.sql (Q12c)
 
 ## Page 6 - Method and data
 - Audience: recruiter, technical reader

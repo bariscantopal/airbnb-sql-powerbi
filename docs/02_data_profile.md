@@ -45,6 +45,7 @@ Raw data profile of the Inside Airbnb Istanbul snapshot (2026-09-25).
   - `parking` matches free street parking and paid parking off premises.
   - `washer` must exclude "Dishwasher".
 - Decision for silver: keep the broad patterns or make them stricter, and write it as a limitation.
+  - Outcome: `washer` excludes "dishwasher" and `pool` excludes "pool table", "pool view" and "whirlpool"; `wifi`, `parking` and `patio or balcony` keep the broad patterns (only 13 listings rely on "Pocket wifi" alone). Flags are in `silver.listing_features`.
 
 ## calendar.csv
 
@@ -65,7 +66,9 @@ Raw data profile of the Inside Airbnb Istanbul snapshot (2026-09-25).
 - Date range: 2011-05-17 to 2026-09-28
 - `id` is unique: there are no duplicate reviews.
 - Listings with at least one review: 17,571. Listings without any review: 9,661 (27,232 - 17,571). This is the same number as the listings with empty `review_scores_rating` (about 35.5%), so empty scores are most likely listings without reviews. It will be checked with a join in silver.
-- `reviewer_name` and `comments` contain personal data and will not be carried to silver or gold. They were not read during profiling.
+  - Outcome: confirmed in silver. Review scores are filled for 17,569-17,571 listings, matching the 17,571 listings with reviews; one rating of 0 was set to NULL (scores outside 1-5 are treated as invalid).
+- `reviewer_name` and `comments` contain personal data. They were not read during profiling.
+  - Outcome: `reviewer_name` is not carried to silver or gold. `comments` is kept in `silver.reviews` (as `comment_text`, with `reviewer_id`) for a possible language analysis, but neither is carried to gold or Power BI.
 - Caution: reviews belong to listings that are in the snapshot. Reviews of removed listings are missing, so past years may be undercounted in the yearly review trend (Q3).
 - To check: the latest review date (2026-09-28) is three days after the snapshot date (2026-09-25), like the start of the calendar. The `last_scraped` column in listings may explain it.
 

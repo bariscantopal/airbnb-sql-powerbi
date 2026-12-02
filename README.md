@@ -105,7 +105,7 @@ Eight findings, each with observation, evidence, so what, recommendation and lim
 
 **Hosts**
 3. **The Superhost price premium is mixed:** the median price is 31.5% higher for Superhost entire homes, but Superhost private rooms are 2.8% cheaper. → Do not chase the badge first; keep a consistent standard.
-4. **The first two years are the hardest:** hosts with 0-21 months of tenure average 4.43 versus about 4.60, then ratings stay flat. → Learn from experienced hosts and focus on cleanliness.
+4. **The first two years are the hardest:** listings of hosts with 0-21 months on Airbnb average a 4.43 rating versus 4.60-4.66 for more experienced hosts, then ratings stay flat. → Learn from experienced hosts and focus on cleanliness.
 5. **Cleanliness and value separate good and poor listings:** they are the weakest sub-scores (4.57, 4.56) and show the largest gaps between high- and low-rated listings (about 1 point). → Put more weight on cleanliness and value for money.
 
 **Guests**
@@ -131,7 +131,7 @@ Power BI report (`powerbi/airbnb_dashboard.pbip`, PBIP format: model in TMDL, re
 
 Interaction: page menu on the left, a Reset button per page (bookmark), right-click a neighbourhood -> Drill through -> Neighbourhood detail, and a neighbourhood tooltip page on the neighbourhood charts and maps.
 
-![Interaction demo: tooltip, drill-through, page menu and Reset](powerbi/screenshots/interaction_demo.gif)
+![Interaction demo: drill-through, page menu and Reset](powerbi/screenshots/interaction_demo.gif)
 
 <details>
 <summary>All page screenshots</summary>
@@ -160,7 +160,7 @@ Calendar table (9.9M rows), monthly aggregation query:
 | Clustered rowstore index | 35,718 | 4,867 |
 | **Clustered columnstore index (kept)** | 973 (lob) | 1,451 |
 
-- Columnstore cut reads about 37x and time about 3.4x. The slowest analysis query (Q12a) went from about 40 s to 0.92 s.
+- Columnstore cut reads about 37x and time about 3.4x. The slowest analysis query (Q12a) took about 40 s on the heap (conditions of that run were not recorded) and 0.92 s with columnstore.
 - On `silver.reviews`, a narrow index `(listing_id) INCLUDE (review_date)` cut a single-listing lookup from 40,911 to 3 page reads. Two other suggested indexes were tested and not added because the gain was too small.
 - Loading the calendar straight into the columnstore (~24 s) is faster than loading a heap and building the index afterwards (~37 s).
 - Power BI Performance Analyzer: DAX queries take milliseconds; page load time is mostly visuals waiting for each other.

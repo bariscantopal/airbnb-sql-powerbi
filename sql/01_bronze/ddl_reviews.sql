@@ -1,4 +1,7 @@
 -- Bronze layer: raw reviews table (all columns NVARCHAR, no transformation)
+USE AirbnbDWH;
+GO
+
 IF OBJECT_ID('bronze.airbnb_reviews') IS NOT NULL
 DROP TABLE bronze.airbnb_reviews;
 GO
