@@ -74,8 +74,8 @@ Every number on the dashboard was checked against the SQL analysis queries in `s
 | Professional Host Share | 55.2% | 55.18% | q04 Q4c | ✓ |
 | Professional Hosts Share Of Hosts | 13.3% | 1,327 / 9,967 = 13.3% | q04 Q4c | ✓ |
 | Largest Host Listings | 347 | 347 | q04 Q4a | ✓ |
-| TOP 10% Hosts Share | 49.0% | 49.03% | q04 Q4b | ✓ |
-| Missing License Share 100+ Nights | 95.2% | 95.24% | q05 Q5b | ✓ |
+| Top 10% Hosts Share | 49.0% | 49.03% | q04 Q4b | ✓ |
+| Missing Licence Share 100+ Nights | 95.2% | 95.24% | q05 Q5b | ✓ |
 | Licence Info Share Under 100 Nights | 99.5% | 99.46% | q05 Q5c | ✓ |
 
 ### Quality and demand
@@ -112,7 +112,7 @@ Tested in a neighbourhood table: the Istanbul value must be the same in every ro
 | Selected Neighbourhood Title | One neighbourhood selected: "Selected neighbourhood: Fatih". None or several: "All neighbourhoods" | ✓ |
 | Neighbourhood chart filter (50+ listings) | Visual filter on Priced Short-Term Listings >= 50 leaves 27 neighbourhoods; Adalar highest (6,688) | ✓ |
 | `price_bin` column | 1,000 TRY bins; Fatih: the median (3,602) falls in the 3,000 bin; total 16,570 | ✓ |
-| Cumulative Listing Share | Line on the Competition and regulation page crosses the 49% line (TOP 10% Hosts Share) at 10% of hosts | ✓ |
+| Cumulative Listing Share | Line on the Competition and regulation page crosses the 49% line (Top 10% Hosts Share) at 10% of hosts | ✓ |
 | Listings and Share | Drill-through to Kadikoy: "1,948 (7.2%)" (1,948 / 27,232 = 7.15%, q02 Q2b) | ✓ |
 | Selected Neighbourhood | Tooltip page title: neighbourhood name; "Istanbul" when none is selected | ✓ |
 | Drill-through filter | Right-click Kadikoy on the Demand and price page -> Neighbourhood detail: median 3,796 (q10 Q10a), unavailable 25.2%, rating 4.61, 20.8 reviews per listing (q10 Q10e-2: 20.76) | ✓ |

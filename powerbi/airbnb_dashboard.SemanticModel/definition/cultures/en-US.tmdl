@@ -7593,7 +7593,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "Missing License Share 100+ Nights"
+			          "ConceptualProperty": "Missing Licence Share 100+ Nights"
 			        }
 			      },
 			      "State": "Generated",
@@ -7737,7 +7737,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "TOP 10% Hosts Share"
+			          "ConceptualProperty": "Top 10% Hosts Share"
 			        }
 			      },
 			      "State": "Generated",

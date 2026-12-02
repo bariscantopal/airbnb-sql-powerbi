@@ -465,7 +465,7 @@ Listings of the largest host.
 MAX ( dim_host[listings_in_data])
 ```
 
-### TOP 10% Hosts Share
+### Top 10% Hosts Share
 
 Share of listings held by the top 10% of hosts (by listings; rank from the host_rank column).
 
@@ -480,7 +480,7 @@ RETURN
     DIVIDE (topListings,allListings)
 ```
 
-### Missing License Share 100+ Nights
+### Missing Licence Share 100+ Nights
 
 Share of 100+ night listings with no licence information.
 
@@ -728,7 +728,7 @@ CALCULATE( [Review Share by Month], REMOVEFILTERS(dim_neighbourhood))
 
 ### dim_host[host_rank]
 
-Rank of each host by number of listings (1 = largest). Ties are broken by the smaller host_id, so every host has a unique rank. Used by TOP 10% Hosts Share.
+Rank of each host by number of listings (1 = largest). Ties are broken by the smaller host_id, so every host has a unique rank. Used by Top 10% Hosts Share.
 
 ```dax
 VAR myListings = dim_host[listings_in_data]

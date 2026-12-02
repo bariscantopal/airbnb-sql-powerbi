@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "TOP 10% Hosts Share"
+                  "Property": "Top 10% Hosts Share"
                 }
               },
-              "queryRef": "_Measures.TOP 10% Hosts Share",
-              "nativeQueryRef": "TOP 10% Hosts Share",
+              "queryRef": "_Measures.Top 10% Hosts Share",
+              "nativeQueryRef": "Top 10% Hosts Share",
               "displayName": "Top 10% hosts' share of listings"
             }
           ]
@@ -47,7 +47,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.TOP 10% Hosts Share"
+            "metadata": "_Measures.Top 10% Hosts Share"
           }
         }
       ],

@@ -1,62 +1,77 @@
 table _Measures
 	lineageTag: c8811883-2383-4c7c-b963-01fcad25a2a3
 
+	/// Number of listings in the current filter context.
 	measure 'Total Listings' = COUNTROWS(dim_listing)
 		formatString: #,0
 		lineageTag: c9d3c979-dce3-415b-9174-758943b8c57e
 
+	/// Listings with at least one review in the 12 months before 2026-09-28.
 	measure 'Active Listings' = CALCULATE([Total Listings] , (dim_listing[is_active]) = TRUE())
 		formatString: #,0
 		lineageTag: ffc9664e-bf7b-4ca2-8453-4a81889effa3
 
+	/// Active Listings / Total Listings.
 	measure 'Active Listings Share' = DIVIDE ( [Active Listings],[Total Listings])
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: b33e1b25-3444-4a62-b9fa-ba16a1f64b51
 
+	/// Distinct hosts with listings in the current filter context.
 	measure 'Total Hosts' = DISTINCTCOUNT( dim_listing[host_id])
 		formatString: #,0
 		lineageTag: 8d7e3294-8b85-4ce3-8ce1-c0474357bcfe
 
+	/// Share of listings owned by hosts with 5+ listings.
 	measure 'Professional Host Share' = DIVIDE ( CALCULATE( [Total Listings], dim_listing[host_segment] = "Professional (5+ listings)"), [Total Listings])
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: aa68fc39-1fcc-494a-b141-d543f015ea9c
 
+	/// Median nightly price.
 	measure 'Median Price' = CALCULATE(MEDIAN(dim_listing[price]), dim_listing[is_price_outlier] = FALSE (), dim_listing[is_long_min_stay] = FALSE())
 		formatString: #,0
 		lineageTag: 36c084d5-70c4-4770-be0c-791f84283230
 
+	/// Share of hosts that have 5+ listings.
 	measure 'Professional Hosts Share Of Hosts' = DIVIDE(CALCULATE([Total Hosts],dim_listing[host_segment] = "Professional (5+ listings)"), [Total Hosts])
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 0b7236d6-7efb-477a-950f-505a4e3e0dbc
 
+	/// Share of the selected group (room type, minimum-stay band) in the listings shown.
 	measure 'Listing Share' = DIVIDE([Total Listings],CALCULATE([Total Listings],ALLSELECTED(dim_listing)))
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 4e7806bd-b345-4863-a68c-7f18ab01c3a7
 
+	/// Number of reviews.
 	measure Reviews = COUNTROWS( fact_reviews )
 		formatString: #,0
 		lineageTag: d83bf988-e0f5-40c8-8f0a-4c8268946e3a
 
+	/// Reviews in calendar year 2025.
 	measure 'Reviews 2025' = CALCULATE([Reviews], dim_date[year_num] = 2025)
 		formatString: #,0
 		lineageTag: c20f06b8-73fe-42e5-9046-259071fdf0fe
 
+	/// Reviews from 1 January to 28 September 2025.
 	measure 'Reviews Same Period 2025' = CALCULATE( [Reviews], DATESBETWEEN(dim_date[full_date],DATE (2025,1,1), DATE(2025,9,28)))
 		formatString: #,0
 		lineageTag: 3fca298c-d41c-4d9b-9f4e-4d5a2b010f46
 
+	/// Reviews from 1 January to 28 September 2026 (the snapshot date).
 	measure 'Reviews Same Period 2026' = CALCULATE( [Reviews], DATESBETWEEN(dim_date[full_date],DATE (2026,1,1), DATE(2026,9,28)))
 		formatString: #,0
 		lineageTag: f2bc3d62-677b-418a-9eb5-af5e79e42669
 
+	/// (2026 - 2025) / 2025 for the same period, so a 9-month year is not compared with a 12-month year.
 	measure 'Review Growth Same Period' = DIVIDE([Reviews Same Period 2026]-[Reviews Same Period 2025],[Reviews Same Period 2025])
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 968d3d54-e38e-49ab-8794-083ab6de9b6b
 
+	/// Median Price for entire homes only.
 	measure 'Median Price Entire Home' = CALCULATE([Median Price],dim_listing[room_type] = "Entire home/apt" )
 		formatString: #,0" TRY"
 		lineageTag: 7c063216-a9ce-4254-a56c-a8f22ef58c85
 
+	/// Unavailable calendar days / all calendar days.
 	measure 'Unavailable-day Rate' = ```
 			
 			VAR unavailable =
@@ -75,7 +90,8 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 2cacba57-fce5-4e2d-ab3b-70325559ac68
 
-	measure 'Missing License Share 100+ Nights' = ```
+	/// Share of 100+ night listings with no licence information.
+	measure 'Missing Licence Share 100+ Nights' = ```
 			
 			VAR longStayMissing =
 			    CALCULATE([Total Listings], dim_listing[is_long_min_stay] = TRUE(), dim_listing[license_status] = "Missing" ) 
@@ -86,11 +102,13 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 54027700-bab6-4346-b351-bc3375f6c4b3
 
+	/// Listings of the largest host.
 	measure 'Largest Host Listings' = MAX ( dim_host[listings_in_data])
 		formatString: 0
 		lineageTag: 59614033-3901-4d9e-b658-f11fd2801ab2
 
-	measure 'TOP 10% Hosts Share' =
+	/// Share of listings held by the top 10% of hosts (by listings; rank from the host_rank column).
+	measure 'Top 10% Hosts Share' =
 			
 			VAR cutoff = ROUND (COUNTROWS( dim_host) * 0.1,0)
 			VAR topListings = CALCULATE(SUM ( dim_host[listings_in_data] ),dim_host[host_rank]<=cutoff)
@@ -100,6 +118,7 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: abcb1906-1803-41ae-a5c7-6395853e7c76
 
+	/// (superhost median - other median) / other median, entire homes.
 	measure 'Superhost Premium Entire Home' =
 			
 			VAR superhost = CALCULATE ( [Median Price Entire Home], dim_listing[is_superhost] = TRUE())
@@ -109,10 +128,12 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: e7ea292f-3ed5-4f67-81a7-c780c2d228dc
 
+	/// Average number of reviews in the last 12 months per listing.
 	measure 'Reviews per Listing' = CALCULATE(AVERAGE(dim_listing[number_of_reviews_ltm]),dim_listing[is_long_min_stay]=FALSE())
 		formatString: 0.0
 		lineageTag: 31d9b127-e2c3-4e10-81ae-6e1ed06c9cfc
 
+	/// Reviews per Listing of superhosts / other hosts.
 	measure 'Superhost Review Ratio' =
 			
 			DIVIDE(
@@ -123,14 +144,17 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isCustom":true}
 
+	/// Average Rating of hosts in the first tenure band (0-21 months).
 	measure 'New Host Rating' = CALCULATE( [Average Rating], dim_host[tenure_band_order]=1)
 		formatString: 0.00
 		lineageTag: 521babbd-d142-4ab1-b0d4-db9035ae27a5
 
+	/// Average overall rating (listings without reviews have no rating and are ignored).
 	measure 'Average Rating' = CALCULATE ( AVERAGE ( dim_listing[review_scores_rating] ), dim_listing[is_long_min_stay] = FALSE () )
 		formatString: 0.00
 		lineageTag: 52eaa44b-2235-4b92-854b-3a68d86142ab
 
+	/// Median of price / accommodates, entire homes.
 	measure 'Median Price per Person' = ```
 			
 			CALCULATE(
@@ -145,6 +169,7 @@ table _Measures
 		formatString: #,0
 		lineageTag: 2a08b5e5-6205-487a-b621-bd143aa86940
 
+	/// Price per person premium of homes with a pool over homes without.
 	measure 'Pool Premium per Person' =
 			
 			VAR withPool = CALCULATE([Median Price per Person], dim_listing[has_pool] = TRUE())
@@ -154,6 +179,7 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 72eaf095-97b9-4500-95f9-52860a66e708
 
+	/// Price per person premium of homes with a balcony over homes without.
 	measure 'Balcony Premium per Person' =
 			
 			VAR withBalcony = CALCULATE ( [Median Price per Person], dim_listing[has_balcony] = TRUE () )
@@ -163,6 +189,7 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 69deba3a-0fb5-477a-8373-969b0b0fa9e2
 
+	/// Average of the sub-score selected from the SubScores table (SELECTEDVALUE + SWITCH), so one measure serves all six sub-scores in one chart.
 	measure 'Sub-score Average' =
 			
 			VAR selectedScore = SELECTEDVALUE ( SubScores[sub_score] )
@@ -182,6 +209,7 @@ table _Measures
 		formatString: 0.00
 		lineageTag: 654462d7-f468-49b9-8c50-65dac2db22c7
 
+	/// Sub-score Average of listings rated 4.80+ minus listings rated below 4.50.
 	measure 'Sub-score Gap' =
 			
 			VAR topRated = CALCULATE ( [Sub-score Average], dim_listing[review_scores_rating] >= 4.8 )
@@ -191,6 +219,7 @@ table _Measures
 		formatString: 0.00
 		lineageTag: fe9e8f39-13ec-4e7b-94cd-7c43aab935b5
 
+	/// Number of listings in the price scope; used as the 50+ listings threshold for neighbourhood charts and as the histogram count.
 	measure 'Priced Short-Term Listings' =
 			
 			CALCULATE([Total Listings],
@@ -200,6 +229,7 @@ table _Measures
 		formatString: #,0
 		lineageTag: 0c534187-61c8-4b42-ac0d-00e1cc8d0484
 
+	/// Median Price per Person locked to 2-guest homes (CALCULATE replaces any outside capacity filter).
 	measure 'Price per Person 2 Guests' =
 			
 			CALCULATE (
@@ -209,6 +239,7 @@ table _Measures
 		formatString: #,0
 		lineageTag: d9ad5a6c-2851-49d4-ae08-6b1b6f706b5e
 
+	/// Median Price per Person locked to 4-guest homes.
 	measure 'Price per Person 4 Guests' =
 			
 			CALCULATE (
@@ -218,6 +249,7 @@ table _Measures
 		formatString: #,0
 		lineageTag: 83e87c72-d9eb-4dc0-aadb-db92b44f92d0
 
+	/// (4 guests - 2 guests) / 2 guests.
 	measure 'Price per Person Change 2 to 4 Guests' =
 			
 			VAR TwoGuests = [Price per Person 2 Guests]
@@ -227,6 +259,7 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 74d09280-d5d8-4bea-955d-309b9eb3ee17
 
+	/// Available calendar days / all calendar days; same filters as Unavailable-day Rate, so the two add up to 100%.
 	measure 'Available-day Rate' =
 			
 			VAR available =
@@ -246,6 +279,7 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: ab8e6fe6-d2ef-463f-97c6-b8090645cb52
 
+	/// Available-day Rate for October 2026 (the first full month after the snapshot).
 	measure 'Available Days Next Month' =
 			
 			CALCULATE (
@@ -255,6 +289,7 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 83276edb-0fc5-4418-8d97-4eceafc73432
 
+	/// Reviews in the month / all reviews in 2023-2025.
 	measure 'Review Share by Month' =
 			
 			VAR monthReviews =
@@ -273,6 +308,7 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 3f4c0e78-0e9d-4577-9a91-c96675efe06c
 
+	/// Highest Review Share by Month over the 12 months (MAXX over all months, so the value does not depend on the month filter).
 	measure 'Busiest Month Share' =
 			
 			MAXX (
@@ -282,6 +318,7 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 33f5e37d-3bb7-47e5-8a03-4ca1d2c3a47f
 
+	/// Name of the month with the highest share (TOPN 1, then the month name).
 	measure 'Busiest Month' =
 			
 			VAR topMonth =
@@ -294,54 +331,63 @@ table _Measures
 			    MAXX ( topMonth, dim_date[month_name] )
 		lineageTag: 3adfab48-1cf5-4f83-a55d-bc6f406596aa
 
+	/// Median Price with the neighbourhood filter removed.
 	measure 'Median Price Istanbul' =
 			
 			CALCULATE( [Median Price], REMOVEFILTERS(dim_neighbourhood))
 		formatString: #,0
 		lineageTag: 37877aa0-7684-40e3-b17a-fc0b4b03e91c
 
+	/// Unavailable-day Rate with the neighbourhood filter removed.
 	measure 'Unavailable-day Rate Istanbul' =
 			
 			CALCULATE([Unavailable-day Rate], REMOVEFILTERS(dim_neighbourhood))
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 5519ecf1-248c-4187-b0a0-3eafe42ce6c5
 
+	/// Average Rating with the neighbourhood filter removed.
 	measure 'Average Rating Istanbul' =
 			
 			CALCULATE([Average Rating], REMOVEFILTERS(dim_neighbourhood))
 		formatString: 0.00
 		lineageTag: 5d01e2d9-f18d-402c-bcae-c0cfa3f6ff61
 
+	/// Reviews per Listing with the neighbourhood filter removed.
 	measure 'Reviews per Listing Istanbul' =
 			
 			CALCULATE( [Reviews per Listing], REMOVEFILTERS(dim_neighbourhood))
 		formatString: 0.0
 		lineageTag: c86de5eb-f2f2-4581-a4f8-785ec9b8e06d
 
+	/// Review Share by Month with the neighbourhood filter removed; second line on the seasonality chart.
 	measure 'Review Share by Month Istanbul' =
 			
 			CALCULATE( [Review Share by Month], REMOVEFILTERS(dim_neighbourhood))
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 2b748e85-a667-4c4c-9eb2-c96dca26107c
 
+	/// Listings of the neighbourhood / all Istanbul listings.
 	measure 'Neighbourhood Listing Share' =
 			
 			DIVIDE ( [Total Listings], CALCULATE([Total Listings],REMOVEFILTERS(dim_neighbourhood)))
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 0b6d2af4-e514-48cc-aa87-af283de7fa73
 
+	/// Dynamic page title.
 	measure 'Selected Neighbourhood Title' =
 			
 			"Selected neighbourhood: "
 			    & SELECTEDVALUE ( dim_neighbourhood[neighbourhood], "All neighbourhoods" )
 		lineageTag: 74262230-cf95-4284-9045-7197703cebfe
 
+	/// Total Listings with the neighbourhood filter removed.
 	measure 'Total Listings Istanbul' =
 			
 			CALCULATE([Total Listings],REMOVEFILTERS(dim_neighbourhood))
 		formatString: #,0
 		lineageTag: f4ba747a-234e-449d-9705-c2594fcd9092
 
+	/// Share of the neighbourhood (or neighbourhood group) in Istanbul's priced short-term listings; REMOVEFILTERS(dim_neighbourhood) in the denominator.
 	measure 'Short-term Listing Share' =
 			
 			DIVIDE (
@@ -351,6 +397,7 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 980c4b89-e25b-4321-93c8-a71cb3ab3fe5
 
+	/// Reviews from 1 January to 28 September of the year on the chart axis (Demand and price page: 2025 vs 2026 bars).
 	measure 'Reviews Same Period' =
 			
 			VAR y = SELECTEDVALUE ( dim_date[year_num] )
@@ -359,12 +406,14 @@ table _Measures
 		formatString: #,0
 		lineageTag: 61d4f8e5-78c9-41c0-bd13-5f3817bd231d
 
+	/// Unavailable-day Rate, blank for neighbourhoods with fewer than 50 listings.
 	measure 'Unavailable-day Rate 50+ Listings' =
 			
 			IF ( [Total Listings] >= 50, [Unavailable-day Rate] )
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: ea6c87a5-1c75-484e-a674-bdc98eae5976
 
+	/// Share of short-term listings that show licence information (status is not Missing: Has number, Non-real estate or Exempt).
 	measure 'Licence Info Share Under 100 Nights' =
 			
 			VAR shortTerm = CALCULATE ( [Total Listings], dim_listing[is_long_min_stay] = FALSE () )
@@ -379,17 +428,20 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 26ee4ccb-f253-4009-93fa-efd612f730b4
 
+	/// Cumulative share of listings at a host's rank (line chart on the Competition and regulation page, x axis = dim_host[host_rank_pct]).
 	measure 'Cumulative Listing Share' =
 			
 			MAX ( dim_host[cumulative_listing_share] )
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: c0f1c487-f1b3-4fb8-b4f0-44a48a73637a
 
+	/// Text for the Listings KPI card on the drill-through page (listings and share of Istanbul).
 	measure 'Listings and Share' =
 			
 			FORMAT ( [Total Listings], "#,0" ) & " (" & FORMAT ( [Neighbourhood Listing Share], "0.0%" ) & ")"
 		lineageTag: 3bcdcab4-65f8-4e0a-8ba5-f23a2ed19d21
 
+	/// Neighbourhood name for the tooltip page; "Istanbul" when no single neighbourhood is in context.
 	measure 'Selected Neighbourhood' =
 			
 			SELECTEDVALUE ( dim_neighbourhood[neighbourhood], "Istanbul" )
